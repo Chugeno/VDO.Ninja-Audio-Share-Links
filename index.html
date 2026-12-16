@@ -21,76 +21,107 @@
         <main>
             <!-- Configuration Section -->
             <section class="config-panel">
-                <h2>1. Configuración de Sala</h2>
+                <h2>1. Sala y Sesión</h2>
 
                 <div class="form-group">
                     <label for="roomName">Nombre de Sala (Tu Marca)</label>
-                    <input type="text" id="roomName" placeholder="Ej: Mi Estudio">
-                    <small>Este nombre es público. La seguridad la da el password.</small>
+                    <input type="text" id="roomName" placeholder="Ej: EstudioEugenio">
+                    <small>Los espacios y tildes se limpian automáticamente para el ID; la seguridad la da el password.</small>
                 </div>
 
                 <div class="form-group">
                     <label for="sessionPassword">Password de Sesión (Auto-generado)</label>
                     <div class="input-row">
                         <input type="text" id="sessionPassword" readonly>
-                        <button id="btnNewSession" class="secondary">🔄 Nueva Sesión</button>
+                        <button type="button" id="btnNewSession" class="secondary">🔄 Nueva Sesión</button>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="clientLabel">Nombre del Cliente (Label)</label>
-                    <input type="text" id="clientLabel" placeholder="Ej: Cliente" value="CLIENTE">
+                    <label for="clientLabel">Nombre del Invitado (Label)</label>
+                    <input type="text" id="clientLabel" placeholder="Ej: Lucas" value="CLIENTE">
                 </div>
             </section>
 
             <section class="config-panel">
-                <h2>2. Parámetros de Audio/Video</h2>
+                <h2>2. Audio y Video</h2>
 
                 <div class="grid-2">
                     <div class="form-group">
-                        <label for="audioBitrate">Audio Bitrate (kbps)</label>
+                        <label for="audioBitrate">Audio HQ del Estudio (kbps)</label>
                         <select id="audioBitrate">
-                            <option value="64">64 (Bajo Consumo)</option>
-                            <option value="96">96 (Radio FM)</option>
                             <option value="128">128 (Estándar Música)</option>
                             <option value="160">160 (Alta Calidad)</option>
                             <option value="192">192 (Muy Alta)</option>
-                            <option value="256">256 (Estudio)</option>
+                            <option value="256" selected>256 (Estudio · Recomendado)</option>
                             <option value="320">320 (Transparente)</option>
-                            <option value="510" selected>510 (Máximo)</option>
+                            <option value="510">510 (Máximo)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="buffer">Estabilidad / Buffer (ms)
-                            <span class="tooltip">?
-                                <span class="tooltiptext">Aumentar si hay cortes. 0-500ms: Baja latencia. 1000-4000ms:
-                                    Alta estabilidad.</span>
+                        <label for="buffer">Buffer / Estabilidad (ms)
+                            <span class="tooltip" tabindex="0" aria-label="Ayuda sobre buffer">?
+                                <span class="tooltiptext">100–200 ms: sesión en vivo · 250–500 ms: celular/4G · 500+ ms: red inestable.</span>
                             </span>
                         </label>
-                        <input type="number" id="buffer" value="200" placeholder="0-4000">
+                        <input type="number" id="buffer" value="150" min="0" max="4000" step="50" placeholder="0-4000">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="sampleRate">Sample Rate (Hz)</label>
-                    <select id="sampleRate">
-                        <option value="48000" selected>48000 Hz (Recomendado Video/Opus)</option>
-                        <option value="44100">44100 Hz (Estándar CD)</option>
-                    </select>
+                <div class="grid-2 options-grid">
+                    <div class="options-box">
+                        <span class="options-title">Host (Estudio)</span>
+                        <label class="checkbox-row" for="hostCamera">
+                            <input type="checkbox" id="hostCamera" checked>
+                            <span>Cámara</span>
+                        </label>
+                    </div>
+
+                    <div class="options-box">
+                        <span class="options-title">Invitado (Cliente)</span>
+                        <label class="checkbox-row" for="guestMic">
+                            <input type="checkbox" id="guestMic" checked>
+                            <span>Micrófono (Talkback)</span>
+                        </label>
+                        <label class="checkbox-row" for="guestCamera">
+                            <input type="checkbox" id="guestCamera" checked>
+                            <span>Cámara</span>
+                        </label>
+                    </div>
                 </div>
 
-                <div class="grid-2">
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="stereo" checked>
-                        <label for="stereo">Stereo Audio</label>
-                    </div>
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="videoEnabled">
-                        <label for="videoEnabled">Activar Video (Cámara)</label>
-                    </div>
-                </div>
+                <details class="advanced-panel">
+                    <summary>⚙️ Opciones avanzadas</summary>
+                    <div class="advanced-body">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="talkbackBitrate">Bitrate Talkback (Invitado)</label>
+                                <select id="talkbackBitrate">
+                                    <option value="32">32 kbps (Voz básica)</option>
+                                    <option value="48" selected>48 kbps (Recomendado)</option>
+                                    <option value="64">64 kbps (Voz HD)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sampleRate">Sample Rate (Opus)</label>
+                                <select id="sampleRate">
+                                    <option value="auto" selected>Automático (48 kHz Opus)</option>
+                                    <option value="48000">Forzar 48000 Hz (Debug)</option>
+                                </select>
+                            </div>
+                        </div>
 
+                        <div class="form-group">
+                            <label for="hostAudioDevice">Dispositivo de Audio del Host (opcional)</label>
+                            <input type="text" id="hostAudioDevice" placeholder="Ej: Pro_Tools_Audio_Bridge">
+                        </div>
 
+                        <label class="checkbox-row" for="hostAutostart">
+                            <input type="checkbox" id="hostAutostart" checked>
+                            <span>Iniciar Host automáticamente (autostart)</span>
+                        </label>
+                    </div>
+                </details>
             </section>
 
             <!-- Output Section -->
@@ -100,19 +131,22 @@
                 <div class="link-card host">
                     <div class="link-header">
                         <h3>🔗 Link HOST (Para ti)</h3>
-                        <span class="badge">Configurado</span>
+                        <span id="hostBadge" class="badge"></span>
                     </div>
-                    <input type="text" id="hostLink" readonly>
-                    <button class="btn-copy" data-target="hostLink">Copiar Link Host</button>
+                    <input type="text" id="hostLink" readonly aria-label="Link Host">
+                    <div class="link-actions">
+                        <button type="button" class="btn-copy" data-target="hostLink">Copiar Link Host</button>
+                        <a id="openHostLink" class="btn-open primary" href="#" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                    </div>
                 </div>
 
                 <div class="link-card guest">
                     <div class="link-header">
-                        <h3>👤 Link GUEST (Para Cliente)</h3>
-                        <span class="badge">Limpio & Seguro</span>
+                        <h3>👤 Link INVITADO (Para Cliente)</h3>
+                        <span id="guestBadge" class="badge"></span>
                     </div>
-                    <input type="text" id="guestLink" readonly>
-                    <button class="btn-copy primary" data-target="guestLink">Copiar Link Cliente</button>
+                    <input type="text" id="guestLink" readonly aria-label="Link Invitado">
+                    <button type="button" class="btn-copy primary" data-target="guestLink">Copiar Link Invitado</button>
                 </div>
             </section>
         </main>
